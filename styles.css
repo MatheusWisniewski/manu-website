@@ -326,6 +326,19 @@ svg { flex-shrink: 0; }
 .tl-card li { line-height: 1.5; margin-bottom: .45rem; }
 .tl-card li:last-child { margin-bottom: 0; }
 .tl-card li::marker { color: var(--accent); }
+.tl-item.highlight .tl-card {
+  background: linear-gradient(135deg, var(--teal), var(--teal-2));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 20px 46px -22px rgba(11, 95, 107, .55);
+}
+.tl-item.highlight .tl-card:hover { box-shadow: 0 26px 56px -20px rgba(11, 95, 107, .65); }
+.tl-item.highlight .tl-date { background: rgba(255, 255, 255, .18); color: #fff; border-color: rgba(255, 255, 255, .28); }
+.tl-item.highlight .tl-card p { color: rgba(255, 255, 255, .9); }
+.tl-item.highlight .tl-card .tl-org { color: #c9f5ef; }
+.tl-item.highlight .tl-dot { border-color: var(--mint); }
+.tl-item.highlight.in .tl-dot { background: var(--teal); box-shadow: 0 0 0 6px rgba(127, 209, 199, .35); }
+.tl-item.highlight .org-logo { border-color: rgba(255, 255, 255, .25); box-shadow: 0 10px 24px -12px rgba(7, 30, 36, .55); }
 
 /* ---------- Education ---------- */
 .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(1rem, 2vw, 1.4rem); }
@@ -797,6 +810,7 @@ footer p [data-i18n] { white-space: nowrap; }
   .tl-item:nth-child(5) { grid-row: 4 / span 2; }
   .tl-item:nth-child(6) { grid-row: 5 / span 2; }
   .tl-item:nth-child(7) { grid-row: 6 / span 2; }
+  .tl-item:nth-child(8) { grid-row: 7 / span 2; }
   .tl-item::before {
     content: ""; position: absolute; top: calc(1.6rem + 8px); right: 9px;
     width: calc(3.25rem - 9px); height: 1.5px; background: rgba(14, 116, 128, .22);

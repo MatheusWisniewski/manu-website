@@ -10,7 +10,7 @@
 (() => {
   const PT = {
     "meta.title": "Emanuelle Wisniewski | Enfermeira · Prevenção e Controle de Infecção",
-    "meta.description": "Emanuelle Wisniewski – Enfermeira formada no Brasil, morando em Londres, com experiência em pediatria e prevenção e controle de infecção. Mestranda em Controle de Doenças Infecciosas na LSHTM.",
+    "meta.description": "Emanuelle Wisniewski – Assistente de Enfermagem na HCA Healthcare UK em Londres e enfermeira formada no Brasil, com experiência em pediatria e prevenção e controle de infecção. Mestranda em Controle de Doenças Infecciosas na LSHTM.",
     "meta.ogTitle": "Emanuelle Wisniewski – Enfermeira, Londres",
     "meta.ogDescription": "Pediatria · Prevenção e controle de infecção · Saúde pública",
 
@@ -23,7 +23,7 @@
     "nav.surveillance": "Dados UK",
     "nav.contact": "Contato",
 
-    "hero.pill": '<span class="dot"></span> Enfermeira · Morando em Londres',
+    "hero.pill": '<span class="dot"></span> Assistente de Enfermagem na HCA Healthcare UK · Londres',
     "hero.title": 'Cuidado humanizado, <br /><span class="grad">baseado em ciência.</span>',
     "hero.lead": "Sou a Emanuelle, enfermeira formada no Brasil e hoje em Londres, com experiência em <strong>pediatria</strong> e <strong>prevenção e controle de infecção</strong>.",
     "hero.cta": 'Conheça minha trajetória <span class="arrow">→</span>',
@@ -46,7 +46,7 @@
     "about.title": "Da pediatria ao controle de infecção.",
     "about.p1": "Sou formada em Enfermagem pelas <strong>Faculdades Pequeno Príncipe</strong>, em Curitiba, e cuidei de crianças de todas as idades no <strong>Hospital Pequeno Príncipe</strong>, o maior complexo hospitalar pediátrico da América Latina.",
     "about.p2": "Na área de controle de infecção, liderei a vigilância ativa de infecções relacionadas à assistência à saúde (IRAS), apoiei a implantação de protocolos de prevenção e conduzi capacitações baseadas em evidências para equipes multiprofissionais.",
-    "about.p3": "Depois que me mudei para Londres, trabalhei por dois anos em uma organização internacional, o que aprimorou minha comunicação, capacidade de adaptação e inglês profissional. Atualmente, estou concluindo o <strong>mestrado (MSc) em Controle de Doenças Infecciosas</strong> na London School of Hygiene &amp; Tropical Medicine (previsão de conclusão: março de 2027).",
+    "about.p3": "Depois que me mudei para Londres, trabalhei por dois anos em uma organização internacional, o que aprimorou minha comunicação, capacidade de adaptação e inglês profissional. Atualmente, atuo como <strong>Assistente de Enfermagem na HCA Healthcare UK</strong> enquanto concluo o <strong>mestrado (MSc) em Controle de Doenças Infecciosas</strong> na London School of Hygiene &amp; Tropical Medicine (previsão de conclusão: março de 2027).",
     "about.stat.yrs": " anos",
     "about.stat1": "Leitos pediátricos gerenciados",
     "about.stat2": "Estágio em Pronto-Socorro Pediátrico",
@@ -66,6 +66,11 @@
 
     "experience.kicker": "03 — Experiência",
     "experience.title": "Minha trajetória na saúde.",
+
+    "exp.j0.date": "dez 2026 – atual",
+    "exp.j0.role": "Assistente de Enfermagem",
+    "exp.j0.org": "HCA Healthcare UK · Londres",
+    "exp.j0.text": "Apoiando pacientes e equipes clínicas em Londres em um dos principais grupos privados de saúde do Reino Unido, oferecendo um cuidado seguro e humanizado.",
 
     "exp.j1.date": "ago 2023 – jul 2025",
     "exp.j1.role": "Coordenadora de Serviços ao Estudante",
@@ -116,6 +121,7 @@
     "logo.ec-english-language-centres": "Logotipo da EC English Language Centres",
     "logo.faculdades-pequeno-pr-ncipe": "Logotipo das Faculdades Pequeno Príncipe",
     "logo.grupo-marista": "Logotipo do Grupo Marista",
+    "logo.hca-healthcare-uk": "Logotipo da HCA Healthcare UK",
     "logo.hospital-angelina-caron": "Logotipo do Hospital Angelina Caron",
     "logo.hospital-cajuru": "Logotipo do Hospital Cajuru",
     "logo.hospital-ipo": "Logotipo do Hospital IPO",
