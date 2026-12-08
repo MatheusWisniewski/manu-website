@@ -40,9 +40,9 @@
 
     "glance.aria": "Resumo profissional",
     "glance.reg.label": "Registro profissional",
-    "glance.reg.value": "Enfermeira formada no Brasil (COREN-PR) · Ainda sem registro no NMC (Reino Unido)",
+    "glance.reg.value": "Enfermeira formada no Brasil (COREN-PR)",
     "glance.rtw.label": "Permissão de trabalho",
-    "glance.rtw.value": "Autorizada a trabalhar no Reino Unido (sem necessidade de patrocínio)",
+    "glance.rtw.value": "Autorizada a trabalhar no Reino Unido (sem necessidade de sponsorship)",
     "glance.study.label": "Formação atual",
     "glance.study.value": "Mestrado (MSc) em Controle de Doenças Infecciosas · LSHTM (prev. mar 2027)",
     "glance.lang.label": "Localização e idiomas",
