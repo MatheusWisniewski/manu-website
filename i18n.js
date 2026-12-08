@@ -115,7 +115,7 @@
     "exp.j6.role": "Jovem Aprendiz – Área Administrativa",
     "exp.j6.text": "Comecei aos 15 anos, durante o ensino médio, atuando na hotelaria hospitalar e na logística de suprimentos. Foi ali que nasceu meu interesse pela área da saúde.",
 
-    "edu.e1.tag": "Previsão: mar 2027",
+    "edu.e1.tag": "set 2025 – mar 2027 (previsão)",
     "edu.e1.title": "Mestrado (MSc) em Controle de Doenças Infecciosas",
     "edu.e1.org": "London School of Hygiene &amp; Tropical Medicine (LSHTM) · Londres",
     "edu.e1.text": "Foco em epidemiologia de doenças infecciosas, controle de surtos, métodos de vigilância e saúde pública aplicada.",
