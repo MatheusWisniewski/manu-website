@@ -1,6 +1,6 @@
 # manu-website
 
-Personal professional website for **Emanuelle Wisniewski**, Nursing Assistant in London and Brazilian-qualified nurse (COREN-PR), specialising in paediatric care and infection prevention & control.
+Personal professional website for **Emanuelle Wisniewski**, Healthcare Assistant in London and Brazilian-qualified nurse (COREN-PR), specialising in paediatric care and infection prevention & control.
 
 Live site: https://emanuellewisniewski.com/
 
