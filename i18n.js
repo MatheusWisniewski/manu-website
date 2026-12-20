@@ -35,7 +35,7 @@
     "about.kicker": '<span class="kicker-num">01</span> Sobre mim',
     "about.title": "Onde a pediatria encontra o controle de infecção.",
     "about.p1": "Comecei em ambiente hospitalar aos 15 anos, em Curitiba, na hotelaria e logística, antes de me formar em Enfermagem e cuidar de recém-nascidos a adolescentes no <strong>Hospital Pequeno Príncipe</strong>, o maior complexo pediátrico da América Latina.",
-    "about.p2": "Do pronto-socorro pediátrico à UTI, vi como a recuperação depende de sistemas invisíveis de proteção ao redor do leito. Isso me levou ao controle de infecção e a Londres, onde hoje uno o cuidado direto na <strong>HCA Healthcare UK</strong> ao mestrado em epidemiologia na <strong>LSHTM</strong>.",
+    "about.p2": "Do pronto-socorro pediátrico à UTI, vi como a recuperação depende de sistemas invisíveis de proteção ao redor do leito. Isso me levou ao controle de infecção e a Londres, onde hoje uno o cuidado direto na <strong>HCA Healthcare UK</strong> ao mestrado na <strong>LSHTM</strong>, com dissertação sobre análise espaço-temporal de casos de hanseníase na Tanzânia.",
 
     "glance.aria": "Resumo profissional",
     "glance.reg.label": "Registro profissional",
@@ -56,7 +56,7 @@
     "expertise.c2.title": "Prevenção de infecções",
     "expertise.c2.text": "Vigilância de IRAS, auditorias de adesão às práticas de controle, gerenciamento de antimicrobianos e microbiologia clínica aplicada para proteger pacientes e equipes.",
     "expertise.c3.title": "Saúde pública e dados",
-    "expertise.c3.text": "Vigilância epidemiológica, rastreamento de contatos de COVID-19 e gestão de dados em saúde (Stata, SINAN, e-SUS).",
+    "expertise.c3.text": "Vigilância epidemiológica, análise espaço-temporal de doenças, rastreamento de contatos de COVID-19 e gestão de dados em saúde (Stata, SINAN e e-SUS).",
     "expertise.c4.title": "Trabalho em equipe e educação",
     "expertise.c4.text": "Supervisão e capacitação de técnicos de enfermagem, educação permanente de equipes e comunicação clara com pessoas de diferentes perfis e culturas.",
 
@@ -119,7 +119,7 @@
     "edu.e1.tag": "set 2025 – mar 2027 (previsão)",
     "edu.e1.title": "Mestrado (MSc) em Controle de Doenças Infecciosas",
     "edu.e1.org": "London School of Hygiene &amp; Tropical Medicine (LSHTM), Londres",
-    "edu.e1.text": "Foco em epidemiologia de doenças infecciosas, controle de surtos, métodos de vigilância e saúde pública aplicada.",
+    "edu.e1.text": "<strong>Dissertação:</strong> Análise espaço-temporal de casos de hanseníase na Tanzânia. Foco em epidemiologia de doenças infecciosas, controle de surtos e métodos de vigilância.",
     "edu.e2.title": "Prevenção e Controle de Infecção em Saúde Global",
     "edu.e3.title": "Pós-graduação em Enfermagem em Infectologia",
     "edu.e4.title": "Bacharelado em Enfermagem",
