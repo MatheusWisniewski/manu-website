@@ -1,19 +1,7 @@
 (() => {
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* ---------- Reveal on scroll ---------- */
-  const revealObs = new IntersectionObserver(
-    (entries) => entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add("in");
-      revealObs.unobserve(e.target);
-    }),
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-  );
-  document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
-
-  /* ---------- Scroll-driven: progress bar, nav, timeline spine fill ---------- */
-  const progress = document.querySelector(".progress");
+  /* ---------- Scroll-driven: nav & timeline spine fill ---------- */
   const nav = document.getElementById("nav");
   const timelineWrap = document.querySelector(".timeline-wrap");
   const fill = document.querySelector(".tl-fill");
@@ -27,9 +15,8 @@
   };
 
   const onScroll = () => {
-    const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
-    progress.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
-    nav.classList.toggle("scrolled", y > 30);
+    const y = window.scrollY;
+    nav.classList.toggle("scrolled", y > 24);
     if (y <= 420 || document.querySelector(".nav-links.open")) nav.classList.remove("hidden");
     else if (y - lastY > 10) nav.classList.add("hidden");
     else if (lastY - y > 6) nav.classList.remove("hidden");
@@ -41,26 +28,73 @@
   addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
   onScroll();
 
-  /* ---------- Timeline category filters ---------- */
+  /* ---------- Timeline filters (URL-synced, roving tabindex, aria-live) ---------- */
   const filterBtns = [...document.querySelectorAll(".tl-filter")];
   const tlItems = [...document.querySelectorAll(".tl-item")];
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.filter;
-      filterBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("active", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-      tlItems.forEach((item) => {
-        const tags = (item.dataset.tags || "").split(/\s+/);
-        const show = target === "all" || tags.includes(target);
-        item.hidden = !show;
-        if (show) item.classList.add("in");
-      });
-      requestAnimationFrame(updateTimelineFill);
+  const tlStatus = document.getElementById("tl-status");
+  const validFilters = new Set(filterBtns.map((b) => b.dataset.filter));
+
+  const applyFilter = (target, { syncUrl = true, announce = false } = {}) => {
+    if (!validFilters.has(target)) target = "all";
+    let visibleCount = 0;
+    let activeLabel = "";
+
+    filterBtns.forEach((b) => {
+      const active = b.dataset.filter === target;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+      b.tabIndex = active ? 0 : -1;
+      if (active) activeLabel = b.textContent.trim();
+    });
+
+    tlItems.forEach((item) => {
+      const tags = (item.dataset.tags || "").split(/\s+/);
+      const show = target === "all" || tags.includes(target);
+      item.hidden = !show;
+      if (show) visibleCount += 1;
+    });
+
+    if (syncUrl) {
+      try {
+        const url = new URL(location.href);
+        if (target === "all") url.searchParams.delete("filter");
+        else url.searchParams.set("filter", target);
+        history.replaceState(null, "", url);
+      } catch (_) {}
+    }
+
+    if (announce && tlStatus) {
+      const pt = window.i18n && window.i18n.lang === "pt";
+      tlStatus.textContent = pt
+        ? `Mostrando ${visibleCount} ${visibleCount === 1 ? "item" : "itens"} em ${activeLabel}.`
+        : `Showing ${visibleCount} ${visibleCount === 1 ? "entry" : "entries"} in ${activeLabel}.`;
+    }
+
+    requestAnimationFrame(updateTimelineFill);
+  };
+
+  filterBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => applyFilter(btn.dataset.filter, { syncUrl: true, announce: true }));
+    btn.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = (idx + 1) % filterBtns.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + filterBtns.length) % filterBtns.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = filterBtns.length - 1;
+      if (next === null) return;
+      e.preventDefault();
+      filterBtns[next].focus();
+      applyFilter(filterBtns[next].dataset.filter, { syncUrl: true, announce: true });
     });
   });
+
+  // Restore ?filter= on load and browser Back/Forward
+  const readUrlFilter = () => {
+    try { return (new URLSearchParams(location.search).get("filter") || "all").toLowerCase(); }
+    catch (_) { return "all"; }
+  };
+  applyFilter(readUrlFilter(), { syncUrl: false, announce: false });
+  addEventListener("popstate", () => applyFilter(readUrlFilter(), { syncUrl: false, announce: false }));
 
   /* ---------- Active nav link ---------- */
   const links = [...document.querySelectorAll(".nav-links a")];
@@ -70,28 +104,45 @@
   }), { rootMargin: "-42% 0px -50% 0px" });
   document.querySelectorAll("main section[id]").forEach((s) => secObs.observe(s));
 
-  /* ---------- Accessible mobile menu (with inert background & focus management) ---------- */
+  /* ---------- Accessible mobile drawer (focus trap + inert background, no body overflow jump) ---------- */
   const btn = document.querySelector(".menu-btn");
   const menu = document.querySelector(".nav-links");
   const mainEl = document.querySelector("main");
   const footerEl = document.querySelector("footer");
+  const focusableInNav = () => [...nav.querySelectorAll("a[href], button:not([disabled])")].filter((el) => el.offsetParent !== null);
 
-  const toggle = (open) => {
+  const toggle = (open, { restoreFocus = false } = {}) => {
     menu.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", String(open));
-    document.body.style.overflow = open ? "hidden" : "";
     if (mainEl) mainEl.inert = open;
     if (footerEl) footerEl.inert = open;
     if (open && links[0]) links[0].focus();
+    else if (!open && restoreFocus) btn.focus();
   };
 
-  btn.addEventListener("click", () => toggle(!menu.classList.contains("open")));
+  btn.addEventListener("click", () => {
+    const isOpen = menu.classList.contains("open");
+    toggle(!isOpen, { restoreFocus: isOpen });
+  });
   links.forEach((a) => a.addEventListener("click", () => toggle(false)));
 
+  // Close drawer on backdrop click (clicking empty area of full-screen menu)
+  menu.addEventListener("click", (e) => {
+    if (e.target === menu) toggle(false, { restoreFocus: true });
+  });
+
   addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu.classList.contains("open")) {
-      toggle(false);
-      btn.focus();
+    if (!menu.classList.contains("open")) return;
+    if (e.key === "Escape") {
+      toggle(false, { restoreFocus: true });
+      return;
+    }
+    if (e.key === "Tab") {
+      const items = focusableInNav();
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
 

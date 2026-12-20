@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>
     /* Pick the language before first paint (default English). Mirrors detect() in i18n.js. */
@@ -49,7 +49,7 @@
   <style>.i18n-pending body { visibility: hidden; }</style>
 </head>
 <body>
-  <div class="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#top" data-i18n="a11y.skip">Skip to content</a>
 
   <header class="nav" id="nav">
     <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true">EW</span> <span class="brand-name">Emanuelle Wisniewski</span></a>
@@ -57,8 +57,8 @@
       <button class="lang-toggle" type="button" aria-label="Ver em português" title="Ver em português">
         <span class="lang-opt" data-lang="en" lang="en-GB">EN</span><span class="lang-opt" data-lang="pt" lang="pt-BR">PT</span>
       </button>
-      <button class="menu-btn" data-i18n-attr="aria-label:nav.menu" aria-label="Navigation menu" aria-expanded="false"><span></span><span></span></button>
-      <nav class="nav-links" aria-label="Primary" data-i18n-attr="aria-label:nav.primary">
+      <button class="menu-btn" type="button" data-i18n-attr="aria-label:nav.menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary" data-i18n-attr="aria-label:nav.primary">
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#expertise" data-i18n="nav.expertise">Expertise</a>
         <a href="#journey" data-i18n="nav.journey">Journey</a>
@@ -68,29 +68,28 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
     <!-- HERO -->
     <section class="hero">
       <div class="hero-text">
-        <span class="pill load" style="--d:.05s" data-i18n="hero.pill"><span class="dot"></span> Healthcare Assistant at HCA Healthcare UK · London</span>
-        <h1 class="load" style="--d:.15s" data-i18n="hero.title">Compassionate care, <br /><span class="grad">grounded in science.</span></h1>
-        <p class="lead load" style="--d:.25s" data-i18n="hero.lead">
-          I'm Emanuelle, a Brazilian-qualified nurse based in London
+        <p class="hero-eyebrow" data-i18n="hero.pill">Healthcare Assistant at HCA Healthcare UK, London</p>
+        <h1 data-i18n="hero.title">Compassionate care, <br /><span class="accent-phrase">grounded in science.</span></h1>
+        <p class="lead" data-i18n="hero.lead">
+          I'm Emanuelle, a Brazilian-qualified nurse in London
           with clinical experience in <strong>paediatric care</strong> and
           <strong>infection prevention &amp; control</strong>.
         </p>
-        <div class="actions load" style="--d:.35s">
+        <div class="actions">
           <a class="btn primary" href="assets/cv/Emanuelle-Wisniewski-CV-EN.pdf" download="Emanuelle-Wisniewski-CV-EN.pdf" data-i18n-attr="href:cv.href;download:cv.download">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
             <span data-i18n="cv.btn">Download CV (PDF)</span>
           </a>
-          <a class="btn ghost" href="#journey" data-i18n="hero.cta">See my journey <span class="arrow">→</span></a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/emanuelle-wisniewski/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="#journey" data-i18n="hero.cta">See my journey <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link-inline" href="https://www.linkedin.com/in/emanuelle-wisniewski/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
-      <div class="hero-photo load" style="--d:.15s">
-        <div class="ring" aria-hidden="true"></div>
+      <div class="hero-photo">
         <picture>
           <source srcset="assets/emanuelle-headshot.webp" type="image/webp" />
           <img src="assets/emanuelle-headshot.jpg" data-i18n-attr="alt:hero.photoAlt" alt="Emanuelle Wisniewski in navy scrubs, smiling" width="640" height="640" fetchpriority="high" />
@@ -100,12 +99,12 @@
 
     <!-- ABOUT -->
     <section id="about" class="section">
-      <div class="section-head reveal">
-        <span class="kicker" data-i18n="about.kicker">01 — About me</span>
+      <div class="section-head">
+        <span class="kicker" data-i18n="about.kicker"><span class="kicker-num">01</span> About</span>
         <h2 data-i18n="about.title">Paediatric care meets infection control.</h2>
       </div>
       <div class="about-grid">
-        <div class="about-text reveal">
+        <div class="about-text">
           <p data-i18n="about.p1">
             I trained as a nurse at <strong>Faculdades Pequeno Príncipe</strong> in
             Curitiba, Brazil, and cared for children from neonates to adolescents at
@@ -127,7 +126,7 @@
           </p>
         </div>
 
-        <dl class="glance reveal" aria-label="At a glance" data-i18n-attr="aria-label:glance.aria">
+        <dl class="glance" aria-label="At a glance" data-i18n-attr="aria-label:glance.aria">
           <div class="glance-item">
             <dt data-i18n="glance.reg.label">Registration</dt>
             <dd data-i18n="glance.reg.value">Qualified Nurse in Brazil (COREN-PR)</dd>
@@ -138,11 +137,11 @@
           </div>
           <div class="glance-item">
             <dt data-i18n="glance.study.label">Current study</dt>
-            <dd data-i18n="glance.study.value">MSc Control of Infectious Diseases · LSHTM (expected Mar 2027)</dd>
+            <dd data-i18n="glance.study.value">MSc Control of Infectious Diseases, LSHTM (expected Mar 2027)</dd>
           </div>
           <div class="glance-item">
             <dt data-i18n="glance.lang.label">Location &amp; languages</dt>
-            <dd data-i18n="glance.lang.value">London, UK · Portuguese (native) &amp; English (fluent)</dd>
+            <dd data-i18n="glance.lang.value">London, UK — Portuguese (native) &amp; English (fluent)</dd>
           </div>
         </dl>
       </div>
@@ -150,29 +149,37 @@
 
     <!-- EXPERTISE -->
     <section id="expertise" class="section alt">
-      <div class="section-head reveal">
-        <span class="kicker" data-i18n="expertise.kicker">02 — Expertise</span>
+      <div class="section-head">
+        <span class="kicker" data-i18n="expertise.kicker"><span class="kicker-num">02</span> Expertise</span>
         <h2 data-i18n="expertise.title">What I bring to the ward.</h2>
       </div>
-      <div class="cards">
-        <article class="card reveal" style="--d:0s">
-          <div class="card-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></div>
-          <h3 data-i18n="expertise.c1.title">Direct patient care</h3>
+      <div class="expertise-grid">
+        <article class="expertise-item">
+          <div class="expertise-head">
+            <svg class="expertise-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>
+            <h3 data-i18n="expertise.c1.title">Direct patient care</h3>
+          </div>
           <p data-i18n="expertise.c1.text">Holistic care from neonates to adolescents, including pre- and post-operative care, vital signs monitoring, fluid balance and early recognition of clinical deterioration.</p>
         </article>
-        <article class="card reveal" style="--d:.06s">
-          <div class="card-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 21a6 6 0 0 0 6-6c0-1.7-.85-3.3-2.55-4.7S10.4 6.9 10 4.8c-.4 2.1-1.75 4.1-3.45 5.5S4 13.3 4 15a6 6 0 0 0 6 6z"/><path d="M7.5 15.5a2.5 2.5 0 0 0 2.5 2.5"/><path d="M19 2v4"/><path d="M17 4h4"/><path d="M20 10v2"/><path d="M19 11h2"/></svg></div>
-          <h3 data-i18n="expertise.c2.title">Infection prevention</h3>
+        <article class="expertise-item">
+          <div class="expertise-head">
+            <svg class="expertise-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 21a6 6 0 0 0 6-6c0-1.7-.85-3.3-2.55-4.7S10.4 6.9 10 4.8c-.4 2.1-1.75 4.1-3.45 5.5S4 13.3 4 15a6 6 0 0 0 6 6z"/><path d="M7.5 15.5a2.5 2.5 0 0 0 2.5 2.5"/><path d="M19 2v4"/><path d="M17 4h4"/><path d="M20 10v2"/><path d="M19 11h2"/></svg>
+            <h3 data-i18n="expertise.c2.title">Infection prevention</h3>
+          </div>
           <p data-i18n="expertise.c2.text">HAI surveillance, compliance audits, antimicrobial stewardship and applied clinical microbiology to keep patients and staff safe.</p>
         </article>
-        <article class="card reveal" style="--d:.12s">
-          <div class="card-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16v-3"/><path d="M11 16v-6"/><path d="M15 16v-4"/><path d="m7 9 4-3 4 3 5-5"/></svg></div>
-          <h3 data-i18n="expertise.c3.title">Public health &amp; data</h3>
+        <article class="expertise-item">
+          <div class="expertise-head">
+            <svg class="expertise-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16v-3"/><path d="M11 16v-6"/><path d="M15 16v-4"/><path d="m7 9 4-3 4 3 5-5"/></svg>
+            <h3 data-i18n="expertise.c3.title">Public health &amp; data</h3>
+          </div>
           <p data-i18n="expertise.c3.text">Epidemiological surveillance, COVID-19 contact tracing and health data management (Stata, SINAN, e-SUS).</p>
         </article>
-        <article class="card reveal" style="--d:.18s">
-          <div class="card-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-          <h3 data-i18n="expertise.c4.title">Teamwork &amp; education</h3>
+        <article class="expertise-item">
+          <div class="expertise-head">
+            <svg class="expertise-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <h3 data-i18n="expertise.c4.title">Teamwork &amp; education</h3>
+          </div>
           <p data-i18n="expertise.c4.text">Supervision and mentoring of healthcare assistants, multidisciplinary staff training and clear communication with people from all backgrounds.</p>
         </article>
       </div>
@@ -180,25 +187,26 @@
 
     <!-- JOURNEY (UNIFIED EXPERIENCE & EDUCATION, ORDERED BY START DATE) -->
     <section id="journey" class="section">
-      <div class="section-head reveal">
+      <div class="section-head">
         <div class="journey-head-row">
           <div>
-            <span class="kicker" data-i18n="journey.kicker">03 — Experience &amp; Education</span>
+            <span class="kicker" data-i18n="journey.kicker"><span class="kicker-num">03</span> Experience &amp; Education</span>
             <h2 data-i18n="journey.title">My journey in healthcare.</h2>
           </div>
           <div class="tl-filters" role="group" aria-label="Filter timeline" data-i18n-attr="aria-label:journey.filterAria">
-            <button type="button" class="tl-filter active" data-filter="all" aria-pressed="true" data-i18n="journey.f.all">All</button>
-            <button type="button" class="tl-filter" data-filter="clinical" aria-pressed="false" data-i18n="journey.f.clinical">Clinical</button>
-            <button type="button" class="tl-filter" data-filter="ipc" aria-pressed="false" data-i18n="journey.f.ipc">IPC &amp; Public Health</button>
-            <button type="button" class="tl-filter" data-filter="academic" aria-pressed="false" data-i18n="journey.f.academic">Academic</button>
+            <button type="button" class="tl-filter active" data-filter="all" aria-pressed="true" tabindex="0" data-i18n="journey.f.all">All</button>
+            <button type="button" class="tl-filter" data-filter="clinical" aria-pressed="false" tabindex="-1" data-i18n="journey.f.clinical">Clinical</button>
+            <button type="button" class="tl-filter" data-filter="ipc" aria-pressed="false" tabindex="-1" data-i18n="journey.f.ipc">IPC &amp; Public Health</button>
+            <button type="button" class="tl-filter" data-filter="academic" aria-pressed="false" tabindex="-1" data-i18n="journey.f.academic">Academic</button>
           </div>
         </div>
+        <p class="sr-only" id="tl-status" aria-live="polite" aria-atomic="true"></p>
       </div>
 
       <div class="timeline-wrap">
         <div class="tl-track" aria-hidden="true"><span class="tl-fill"></span></div>
         <ol class="timeline">
-          <li class="tl-item reveal highlight" data-tags="clinical">
+          <li class="tl-item highlight" data-tags="clinical">
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card">
               <div class="tl-meta">
@@ -207,12 +215,12 @@
               </div>
               <span class="org-logo"><img src="assets/logos/hca-healthcare-uk.png" data-i18n-attr="alt:logo.hca-healthcare-uk" alt="HCA Healthcare UK logo" loading="lazy" width="48" height="48" /></span>
               <h3 data-i18n="exp.j0.role">Healthcare Assistant</h3>
-              <p class="tl-org" data-i18n="exp.j0.org">HCA Healthcare UK · London</p>
+              <p class="tl-org" data-i18n="exp.j0.org">HCA Healthcare UK, London</p>
               <p data-i18n="exp.j0.text">Supporting patients and clinical teams in London at one of the UK's leading private healthcare providers, delivering safe, compassionate care.</p>
             </div>
           </li>
 
-          <li class="tl-item reveal is-academic" data-tags="academic ipc">
+          <li class="tl-item is-academic" data-tags="academic ipc">
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card">
               <div class="tl-meta">
@@ -221,12 +229,12 @@
               </div>
               <span class="org-logo"><img src="assets/logos/lshtm.png" data-i18n-attr="alt:logo.lshtm" alt="LSHTM logo" loading="lazy" width="48" height="48" /></span>
               <h3 data-i18n="edu.e1.title">MSc Control of Infectious Diseases</h3>
-              <p class="tl-org" data-i18n="edu.e1.org">London School of Hygiene &amp; Tropical Medicine (LSHTM) · London</p>
+              <p class="tl-org" data-i18n="edu.e1.org">London School of Hygiene &amp; Tropical Medicine (LSHTM), London</p>
               <p data-i18n="edu.e1.text">Postgraduate training in infectious disease epidemiology, outbreak control, surveillance methods and applied public health.</p>
             </div>
           </li>
 
-          <li class="tl-item reveal" data-tags="international">
+          <li class="tl-item" data-tags="international">
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card">
               <div class="tl-meta">
@@ -235,12 +243,12 @@
               </div>
               <span class="org-logo"><img src="assets/logos/ec-english.png" data-i18n-attr="alt:logo.ec-english-language-centres" alt="EC English Language Centres logo" loading="lazy" width="48" height="48" /></span>
               <h3 data-i18n="exp.j1.role">Student Services Coordinator</h3>
-              <p class="tl-org" data-i18n="exp.j1.org">EC English Language Centres · London</p>
+              <p class="tl-org" data-i18n="exp.j1.org">EC English Language Centres, London</p>
               <p data-i18n="exp.j1.text">Planned and ran social and cultural events for international students aged 16+, helping build a welcoming, multicultural community.</p>
             </div>
           </li>
 
-          <li class="tl-item reveal" data-tags="ipc clinical">
+          <li class="tl-item" data-tags="ipc clinical">
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card">
               <div class="tl-meta">
@@ -249,7 +257,7 @@
               </div>
               <span class="org-logos"><span class="org-logo"><img src="assets/logos/grupo-marista.png" data-i18n-attr="alt:logo.grupo-marista" alt="Grupo Marista logo" loading="lazy" width="48" height="48" /></span><span class="org-logo"><img src="assets/logos/hospital-cajuru.png" data-i18n-attr="alt:logo.hospital-cajuru" alt="Hospital Cajuru logo" loading="lazy" width="48" height="48" /></span><span class="org-logo"><img src="assets/logos/hospital-marcelino.png" data-i18n-attr="alt:logo.hospital-marcelino-champagnat" alt="Hospital Marcelino Champagnat logo" loading="lazy" width="48" height="48" /></span></span>
               <h3 data-i18n="exp.j2.role">Infection Prevention &amp; Control Nurse (Brazil)</h3>
-              <p class="tl-org" data-i18n="exp.j2.org">Grupo Marista: Hospital Cajuru &amp; Hospital Marcelino Champagnat · Curitiba</p>
+              <p class="tl-org" data-i18n="exp.j2.org">Grupo Marista: Hospital Cajuru &amp; Hospital Marcelino Champagnat, Curitiba</p>
               <ul>
                 <li data-i18n="exp.j2.b1">Led active surveillance programmes for healthcare-associated infections</li>
                 <li data-i18n="exp.j2.b2">Conducted direct-observation audits of infection control compliance</li>
@@ -259,7 +267,7 @@
             </div>
           </li>
 
-          <li class="tl-item reveal" data-tags="clinical">
+          <li class="tl-item" data-tags="clinical">
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card">
               <div class="tl-meta">
@@ -268,7 +276,7 @@
               </div>
               <span class="org-logo"><img src="assets/logos/hospital-angelina-caron.png" data-i18n-attr="alt:logo.hospital-angelina-caron" alt="Hospital Angelina Caron logo" loading="lazy" width="48" height="48" /></span>
               <h3 data-i18n="exp.j3.role">Registered Nurse (COREN-PR, Brazil) — Paediatrics</h3>
-              <p class="tl-org" data-i18n="exp.j3.org">Hospital Angelina Caron · Curitiba</p>
+              <p class="tl-org" data-i18n="exp.j3.org">Hospital Angelina Caron, Curitiba</p>
               <ul>
                 <li data-i18n="exp.j3.b1">Managed a 20-bed paediatric unit, supervising and training healthcare assistants</li>
                 <li data-i18n="exp.j3.b2">Led implementation of the NANDA-I nursing process</li>
@@ -278,7 +286,7 @@
             </div>
           </li>
 
-          <li class="tl-item reveal is-academic" data-tags="academic ipc">
+          <li class="tl-item is-academic" data-tags="academic ipc">
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card">
               <div class="tl-meta">
@@ -287,11 +295,11 @@
               </div>
               <span class="org-logo"><img src="assets/logos/uniopet.png" data-i18n-attr="alt:logo.uniopet" alt="UniOpet logo" loading="lazy" width="48" height="48" /></span>
               <h3 data-i18n="edu.e3.title">Postgraduate Diploma in Infectious Diseases Nursing</h3>
-              <p class="tl-org">Grupo Educacional Opet (UniOpet) · Curitiba</p>
+              <p class="tl-org">Grupo Educacional Opet (UniOpet), Curitiba</p>
             </div>
           </li>
 
-          <li class="tl-item reveal" data-tags="ipc">
+          <li class="tl-item" data-tags="ipc">
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card">
               <div class="tl-meta">
@@ -300,12 +308,12 @@
               </div>
               <span class="org-logo wide"><img src="assets/logos/ufpr.svg" data-i18n-attr="alt:logo.ufpr" alt="UFPR logo" loading="lazy" width="48" height="48" /></span>
               <h3 data-i18n="exp.j4.role">Student Volunteer, COVID-19 Health Surveillance</h3>
-              <p class="tl-org" data-i18n="exp.j4.org">Universidade Federal do Paraná (UFPR) · Curitiba</p>
+              <p class="tl-org" data-i18n="exp.j4.org">Universidade Federal do Paraná (UFPR), Curitiba</p>
               <p data-i18n="exp.j4.text">Carried out remote contact tracing and clinical monitoring, epidemiological data collection and public health guidance for the university community.</p>
             </div>
           </li>
 
-          <li class="tl-item reveal" data-tags="clinical ipc">
+          <li class="tl-item" data-tags="clinical ipc">
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card">
               <div class="tl-meta">
@@ -314,7 +322,7 @@
               </div>
               <span class="org-logo"><img src="assets/logos/pequeno-principe.png" data-i18n-attr="alt:logo.hospital-pequeno-pr-ncipe" alt="Hospital Pequeno Príncipe logo" loading="lazy" width="48" height="48" /></span>
               <h3 data-i18n="exp.j5.role">Nursing Intern, Paediatric A&amp;E and IPC</h3>
-              <p class="tl-org" data-i18n="exp.j5.org">Hospital Pequeno Príncipe · Curitiba</p>
+              <p class="tl-org" data-i18n="exp.j5.org">Hospital Pequeno Príncipe, Curitiba</p>
               <ul>
                 <li data-i18n="exp.j5.b1">Assisted with trauma care, stabilisation and resuscitation readiness</li>
                 <li data-i18n="exp.j5.b2">Monitored and recorded vital signs and fluid balance</li>
@@ -324,7 +332,7 @@
             </div>
           </li>
 
-          <li class="tl-item reveal is-academic" data-tags="academic clinical">
+          <li class="tl-item is-academic" data-tags="academic clinical">
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card">
               <div class="tl-meta">
@@ -333,11 +341,11 @@
               </div>
               <span class="org-logo"><img src="assets/logos/fpp.png" data-i18n-attr="alt:logo.faculdades-pequeno-pr-ncipe" alt="Faculdades Pequeno Príncipe logo" loading="lazy" width="48" height="48" /></span>
               <h3 data-i18n="edu.e4.title">Bachelor's Degree in Nursing</h3>
-              <p class="tl-org">Faculdades Pequeno Príncipe (FPP) · Curitiba</p>
+              <p class="tl-org">Faculdades Pequeno Príncipe (FPP), Curitiba</p>
             </div>
           </li>
 
-          <li class="tl-item reveal" data-tags="early">
+          <li class="tl-item" data-tags="early">
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card">
               <div class="tl-meta">
@@ -346,7 +354,7 @@
               </div>
               <span class="org-logo"><img src="assets/logos/hospital-ipo.png" data-i18n-attr="alt:logo.hospital-ipo" alt="Hospital IPO logo" loading="lazy" width="48" height="48" /></span>
               <h3 data-i18n="exp.j6.role">Administrative Apprentice</h3>
-              <p class="tl-org" data-i18n="exp.j6.org">Hospital IPO · Curitiba</p>
+              <p class="tl-org" data-i18n="exp.j6.org">Hospital IPO, Curitiba</p>
               <p data-i18n="exp.j6.text">Started at 15 alongside secondary school, working in patient hospitality and supply logistics. This is where my interest in healthcare began.</p>
             </div>
           </li>
@@ -356,26 +364,32 @@
 
     <!-- COURSES & QUALIFICATIONS -->
     <section id="courses" class="section alt">
-      <div class="section-head reveal">
-        <span class="kicker" data-i18n="courses.kicker">04 — Courses &amp; Qualifications</span>
+      <div class="section-head">
+        <span class="kicker" data-i18n="courses.kicker"><span class="kicker-num">04</span> Courses &amp; Qualifications</span>
         <h2 data-i18n="courses.title">Continuing professional development.</h2>
       </div>
-      <div class="edu-grid">
-        <article class="edu reveal" style="--d:0s">
-          <span class="org-logo"><img src="assets/logos/lshtm.png" data-i18n-attr="alt:logo.lshtm" alt="LSHTM logo" loading="lazy" width="48" height="48" /></span>
-          <span class="edu-tag">2025</span>
+      <div class="courses-list">
+        <article class="course-item">
+          <div class="course-head">
+            <span class="course-year">2025</span>
+            <span class="org-logo"><img src="assets/logos/lshtm.png" data-i18n-attr="alt:logo.lshtm" alt="LSHTM logo" loading="lazy" width="48" height="48" /></span>
+          </div>
           <h3 data-i18n="edu.e2.title">Short Course: Infection Prevention &amp; Control in Global Healthcare</h3>
           <p>London School of Hygiene &amp; Tropical Medicine</p>
         </article>
-        <article class="edu reveal" style="--d:.06s">
-          <span class="org-logo"><img src="assets/logos/ec-english.png" data-i18n-attr="alt:logo.ec-english-language-centres" alt="EC English Language Centres logo" loading="lazy" width="48" height="48" /></span>
-          <span class="edu-tag">2023</span>
+        <article class="course-item">
+          <div class="course-head">
+            <span class="course-year">2023</span>
+            <span class="org-logo"><img src="assets/logos/ec-english.png" data-i18n-attr="alt:logo.ec-english-language-centres" alt="EC English Language Centres logo" loading="lazy" width="48" height="48" /></span>
+          </div>
           <h3 data-i18n="edu.e6.title">English Language Programme</h3>
           <p data-i18n="edu.e6.org">EC English Language Centres, London</p>
         </article>
-        <article class="edu reveal" style="--d:.12s">
-          <span class="org-logo"><img src="assets/logos/pickler-team.png" data-i18n-attr="alt:logo.pickler-team-rescue" alt="Pickler Team Rescue logo" loading="lazy" width="48" height="48" /></span>
-          <span class="edu-tag">2020 – 2022</span>
+        <article class="course-item">
+          <div class="course-head">
+            <span class="course-year">2020 – 2022</span>
+            <span class="org-logo"><img src="assets/logos/pickler-team.png" data-i18n-attr="alt:logo.pickler-team-rescue" alt="Pickler Team Rescue logo" loading="lazy" width="48" height="48" /></span>
+          </div>
           <h3 data-i18n="edu.e5.title">Vocational Qualification in Pre-Hospital Emergency Care</h3>
           <p>Pickler Team Rescue</p>
         </article>
@@ -384,14 +398,14 @@
 
     <!-- CONTACT -->
     <section id="contact" class="section contact">
-      <div class="contact-card reveal">
-        <span class="kicker light" data-i18n="contact.kicker">05 — Contact</span>
+      <div class="contact-card">
+        <span class="kicker light" data-i18n="contact.kicker"><span class="kicker-num">05</span> Contact</span>
         <h2 data-i18n="contact.title">Let's connect.</h2>
         <p data-i18n="contact.text">I'm always happy to hear from clinical teams, hiring managers and fellow healthcare professionals. Feel free to get in touch.</p>
         <div class="actions center">
-          <a class="btn light email-btn" href="mailto:hi@emanuellewisniewski.com" data-i18n-attr="href:contact.mailto"><span class="mail-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span> <span data-i18n="contact.email">hi@emanuellewisniewski.com</span> <span class="arrow">→</span></a>
+          <a class="btn light email-btn" href="mailto:hi@emanuellewisniewski.com" data-i18n-attr="href:contact.mailto"><span class="mail-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span> <span data-i18n="contact.email">hi@emanuellewisniewski.com</span> <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn ghost-light" href="assets/cv/Emanuelle-Wisniewski-CV-EN.pdf" download="Emanuelle-Wisniewski-CV-EN.pdf" data-i18n-attr="href:cv.href;download:cv.download">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
             <span data-i18n="cv.btn">Download CV (PDF)</span>
           </a>
         </div>
@@ -401,7 +415,7 @@
   </main>
 
   <footer>
-    <p>© <span id="year"></span> Emanuelle Wisniewski · <span data-i18n="footer.location">London, UK</span></p>
+    <p>© <span id="year"></span> Emanuelle Wisniewski, <span data-i18n="footer.location">London, UK</span></p>
     <a href="#top" class="to-top" data-i18n="footer.top">Back to top ↑</a>
   </footer>
 

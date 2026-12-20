@@ -3,8 +3,7 @@
  * - data-i18n-attr="attr:key;a2:k2" -> attributes are swapped (alt, aria-label, content…)
  * Language priority: ?lang=pt|en  >  localStorage('lang')  >  auto (pt browser language or
  * Brazilian timezone)  >  en
- * Loaded synchronously at the end of <body>, before main.js, so text is swapped before the
- * reveal animations run and (in practice) before first paint.
+ * Loaded synchronously at the end of <body>, before main.js, so text is swapped before first paint.
  * Fires window "langchange" (detail: { lang }) after every switch.
  */
 (() => {
@@ -14,6 +13,7 @@
     "meta.ogTitle": "Emanuelle Wisniewski – Enfermeira em Londres",
     "meta.ogDescription": "Pediatria · Prevenção e controle de infecção · Saúde pública",
 
+    "a11y.skip": "Ir para o conteúdo",
     "nav.menu": "Menu de navegação",
     "nav.primary": "Navegação principal",
     "nav.about": "Sobre",
@@ -26,13 +26,13 @@
     "cv.download": "Emanuelle-Wisniewski-CV-PT.pdf",
     "cv.btn": "Baixar Currículo (PDF)",
 
-    "hero.pill": '<span class="dot"></span> Assistente de Enfermagem na HCA Healthcare UK · Londres',
-    "hero.title": 'Cuidado humanizado, <br /><span class="grad">baseado em ciência.</span>',
+    "hero.pill": "Assistente de Enfermagem na HCA Healthcare UK, Londres",
+    "hero.title": 'Cuidado humanizado, <br /><span class="accent-phrase">baseado em ciência.</span>',
     "hero.lead": "Sou a Emanuelle, enfermeira formada no Brasil e morando em Londres, com experiência clínica em <strong>pediatria</strong> e <strong>prevenção e controle de infecção</strong>.",
-    "hero.cta": 'Ver minha trajetória <span class="arrow">→</span>',
+    "hero.cta": 'Ver minha trajetória <span class="arrow" aria-hidden="true">→</span>',
     "hero.photoAlt": "Emanuelle Wisniewski de pijama cirúrgico azul-marinho, sorrindo",
 
-    "about.kicker": "01 — Sobre mim",
+    "about.kicker": '<span class="kicker-num">01</span> Sobre mim',
     "about.title": "Da pediatria ao controle de infecção.",
     "about.p1": "Sou formada em Enfermagem pelas <strong>Faculdades Pequeno Príncipe</strong>, em Curitiba, e cuidei de pacientes de recém-nascidos a adolescentes no <strong>Hospital Pequeno Príncipe</strong>, o maior complexo hospitalar pediátrico da América Latina.",
     "about.p2": "No controle de infecção, liderei a vigilância ativa de infecções relacionadas à assistência à saúde (IRAS), apoiei a implantação de protocolos de prevenção e conduzi capacitações baseadas em evidências para equipes multiprofissionais.",
@@ -44,11 +44,11 @@
     "glance.rtw.label": "Permissão de trabalho",
     "glance.rtw.value": "Autorizada a trabalhar no Reino Unido (sem necessidade de sponsorship)",
     "glance.study.label": "Formação atual",
-    "glance.study.value": "Mestrado (MSc) em Controle de Doenças Infecciosas · LSHTM (prev. mar 2027)",
+    "glance.study.value": "Mestrado (MSc) em Controle de Doenças Infecciosas, LSHTM (prev. mar 2027)",
     "glance.lang.label": "Localização e idiomas",
-    "glance.lang.value": "Londres, Reino Unido · Português (nativo) e Inglês (fluente)",
+    "glance.lang.value": "Londres, Reino Unido — Português (nativo) e Inglês (fluente)",
 
-    "expertise.kicker": "02 — Competências",
+    "expertise.kicker": '<span class="kicker-num">02</span> Competências',
     "expertise.title": "O que levo para a beira do leito.",
     "expertise.c1.title": "Assistência direta ao paciente",
     "expertise.c1.text": "Cuidado integral de recém-nascidos a adolescentes, incluindo assistência pré e pós-operatória, aferição de sinais vitais, balanço hídrico e identificação precoce de deterioração clínica.",
@@ -59,7 +59,7 @@
     "expertise.c4.title": "Trabalho em equipe e educação",
     "expertise.c4.text": "Supervisão e capacitação de técnicos de enfermagem, educação permanente de equipes e comunicação clara com pessoas de diferentes perfis e culturas.",
 
-    "journey.kicker": "03 — Experiência e Formação",
+    "journey.kicker": '<span class="kicker-num">03</span> Experiência e Formação',
     "journey.title": "Minha trajetória na saúde.",
     "journey.filterAria": "Filtrar linha do tempo",
     "journey.f.all": "Tudo",
@@ -77,17 +77,17 @@
 
     "exp.j0.date": "dez 2026 – atual",
     "exp.j0.role": "Assistente de Enfermagem",
-    "exp.j0.org": "HCA Healthcare UK · Londres",
+    "exp.j0.org": "HCA Healthcare UK, Londres",
     "exp.j0.text": "Apoio pacientes e equipes clínicas em Londres em um dos principais grupos privados de saúde do Reino Unido, com foco em um cuidado seguro e humanizado.",
 
     "exp.j1.date": "ago 2023 – jul 2025",
     "exp.j1.role": "Coordenadora de Serviços ao Estudante",
-    "exp.j1.org": "EC English Language Centres · Londres",
+    "exp.j1.org": "EC English Language Centres, Londres",
     "exp.j1.text": "Planejei e conduzi eventos sociais e culturais para estudantes internacionais a partir de 16 anos, ajudando a construir uma comunidade acolhedora e multicultural.",
 
     "exp.j2.date": "set 2022 – fev 2023",
     "exp.j2.role": "Enfermeira de Prevenção e Controle de Infecção (CCIH)",
-    "exp.j2.org": "Grupo Marista: Hospital Cajuru e Hospital Marcelino Champagnat · Curitiba",
+    "exp.j2.org": "Grupo Marista: Hospital Cajuru e Hospital Marcelino Champagnat, Curitiba",
     "exp.j2.b1": "Liderei programas de vigilância ativa de infecções relacionadas à assistência à saúde (IRAS)",
     "exp.j2.b2": "Realizei auditorias por observação direta de adesão às práticas de controle de infecção",
     "exp.j2.b3": "Atuei no gerenciamento de antimicrobianos e participei de visitas multiprofissionais na UTI",
@@ -117,7 +117,7 @@
 
     "edu.e1.tag": "set 2025 – mar 2027 (previsão)",
     "edu.e1.title": "Mestrado (MSc) em Controle de Doenças Infecciosas",
-    "edu.e1.org": "London School of Hygiene &amp; Tropical Medicine (LSHTM) · Londres",
+    "edu.e1.org": "London School of Hygiene &amp; Tropical Medicine (LSHTM), Londres",
     "edu.e1.text": "Foco em epidemiologia de doenças infecciosas, controle de surtos, métodos de vigilância e saúde pública aplicada.",
     "edu.e2.title": "Curso de curta duração: Prevenção e Controle de Infecção em Saúde Global",
     "edu.e3.title": "Pós-graduação em Enfermagem em Infectologia",
@@ -126,7 +126,7 @@
     "edu.e6.title": "Curso de Língua Inglesa",
     "edu.e6.org": "EC English Language Centres, Londres",
 
-    "courses.kicker": "04 — Cursos e Qualificações",
+    "courses.kicker": '<span class="kicker-num">04</span> Cursos e Qualificações',
     "courses.title": "Formação complementar.",
 
     "logo.ec-english-language-centres": "Logotipo da EC English Language Centres",
@@ -143,7 +143,7 @@
     "logo.ufpr": "Logotipo da UFPR",
     "logo.uniopet": "Logotipo da UniOpet",
 
-    "contact.kicker": "05 — Contato",
+    "contact.kicker": '<span class="kicker-num">05</span> Contato',
     "contact.title": "Vamos conversar.",
     "contact.text": "Será um prazer conversar com equipes clínicas, recrutadores e outros profissionais de saúde. Fique à vontade para me mandar um e-mail.",
     "contact.mailto": "mailto:oi@emanuellewisniewski.com",
