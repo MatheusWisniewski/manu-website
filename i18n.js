@@ -45,8 +45,10 @@
     "glance.rtw.value": "Autorizada a trabalhar no Reino Unido (sem necessidade de sponsorship)",
     "glance.study.label": "Formação atual",
     "glance.study.value": "Mestrado (MSc) em Controle de Doenças Infecciosas, LSHTM (prev. mar 2027)",
-    "glance.lang.label": "Localização e idiomas",
-    "glance.lang.value": "Londres, Reino Unido — Português (nativo) e Inglês (fluente)",
+    "glance.loc.label": "Localização",
+    "glance.loc.value": "Londres, Reino Unido",
+    "glance.lang.label": "Idiomas",
+    "glance.lang.value": "Português (nativo) e Inglês (fluente)",
 
     "expertise.kicker": '<span class="kicker-num">02</span> Competências',
     "expertise.title": "O que levo para a beira do leito.",
@@ -94,7 +96,7 @@
     "exp.j2.b4": "Elaborei e ministrei treinamentos para as equipes sobre boas práticas de prevenção e controle de infecção",
 
     "exp.j3.date": "mai 2022 – jul 2022",
-    "exp.j3.role": "Enfermeira Assistencial (COREN-PR) — Pediatria",
+    "exp.j3.role": "Enfermeira Assistencial, Pediatria (COREN-PR)",
     "exp.j3.b1": "Gerenciei uma unidade pediátrica de 20 leitos, supervisionando e capacitando técnicos de enfermagem",
     "exp.j3.b2": "Liderei a implantação do processo de enfermagem com base na NANDA-I",
     "exp.j3.b3": "Administrei terapias intravenosas complexas, realizei punções venosas e coleta de exames",
