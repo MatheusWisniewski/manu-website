@@ -9,8 +9,8 @@
 (() => {
   const PT = {
     "meta.title": "Emanuelle Wisniewski | Enfermeira · Pediatria e Controle de Infecção",
-    "meta.description": "Emanuelle Wisniewski – Assistente de Enfermagem na HCA Healthcare UK em Londres e enfermeira formada no Brasil (COREN-PR), com experiência em pediatria e prevenção e controle de infecção. Mestranda em Controle de Doenças Infecciosas na LSHTM.",
-    "meta.ogTitle": "Emanuelle Wisniewski – Enfermeira em Londres",
+    "meta.description": "Emanuelle Wisniewski – Healthcare Assistant (assistente de cuidados em saúde) na HCA Healthcare UK em Londres e enfermeira formada no Brasil (COREN-PR), com experiência em pediatria e prevenção e controle de infecção. Mestranda em Controle de Doenças Infecciosas na LSHTM.",
+    "meta.ogTitle": "Emanuelle Wisniewski – Pediatria e Controle de Infecção, Londres",
     "meta.ogDescription": "Pediatria · Prevenção e controle de infecção · Saúde pública",
 
     "a11y.skip": "Ir para o conteúdo",
@@ -26,17 +26,16 @@
     "cv.download": "Emanuelle-Wisniewski-CV-PT.pdf",
     "cv.btn": "Baixar Currículo (PDF)",
 
-    "hero.pill": "Assistente de Enfermagem na HCA Healthcare UK, Londres",
-    "hero.title": 'Cuidado humanizado, <br /><span class="accent-phrase">baseado em ciência.</span>',
-    "hero.lead": "Sou a Emanuelle, enfermeira formada no Brasil e morando em Londres, com experiência clínica em <strong>pediatria</strong> e <strong>prevenção e controle de infecção</strong>.",
+    "hero.pill": "Healthcare Assistant na HCA Healthcare UK, Londres",
+    "hero.title": 'Da pediatria <br /><span class="accent-phrase">à vigilância de infecções.</span>',
+    "hero.lead": "Sou a Emanuelle, enfermeira formada no Brasil (COREN-PR), unindo o cuidado à beira do leito na <strong>HCA Healthcare UK</strong> ao <strong>mestrado (MSc) em Controle de Doenças Infecciosas</strong> na LSHTM.",
     "hero.cta": 'Ver minha trajetória <span class="arrow" aria-hidden="true">→</span>',
     "hero.photoAlt": "Emanuelle Wisniewski de pijama cirúrgico azul-marinho, sorrindo",
 
     "about.kicker": '<span class="kicker-num">01</span> Sobre mim',
-    "about.title": "Da pediatria ao controle de infecção.",
-    "about.p1": "Sou formada em Enfermagem pelas <strong>Faculdades Pequeno Príncipe</strong>, em Curitiba, e cuidei de pacientes de recém-nascidos a adolescentes no <strong>Hospital Pequeno Príncipe</strong>, o maior complexo hospitalar pediátrico da América Latina.",
-    "about.p2": "No controle de infecção, liderei a vigilância ativa de infecções relacionadas à assistência à saúde (IRAS), apoiei a implantação de protocolos de prevenção e conduzi capacitações baseadas em evidências para equipes multiprofissionais.",
-    "about.p3": "Depois de me mudar para Londres, trabalhei por dois anos em uma instituição internacional, o que fortaleceu minha comunicação, adaptabilidade e inglês profissional. Hoje atuo como <strong>Assistente de Enfermagem na HCA Healthcare UK</strong> enquanto curso o <strong>mestrado (MSc) em Controle de Doenças Infecciosas</strong> na London School of Hygiene &amp; Tropical Medicine (previsão de conclusão: março de 2027).",
+    "about.title": "Onde a pediatria encontra o controle de infecção.",
+    "about.p1": "Comecei em ambiente hospitalar aos 15 anos, em Curitiba, na hotelaria e logística, antes de me formar em Enfermagem e cuidar de recém-nascidos a adolescentes no <strong>Hospital Pequeno Príncipe</strong>, o maior complexo pediátrico da América Latina.",
+    "about.p2": "Do pronto-socorro pediátrico à UTI, vi como a recuperação depende de sistemas invisíveis de proteção ao redor do leito. Isso me levou ao controle de infecção e a Londres, onde hoje uno o cuidado direto na <strong>HCA Healthcare UK</strong> ao mestrado em epidemiologia na <strong>LSHTM</strong>.",
 
     "glance.aria": "Resumo profissional",
     "glance.reg.label": "Registro profissional",
@@ -62,7 +61,7 @@
     "expertise.c4.text": "Supervisão e capacitação de técnicos de enfermagem, educação permanente de equipes e comunicação clara com pessoas de diferentes perfis e culturas.",
 
     "journey.kicker": '<span class="kicker-num">03</span> Experiência e Formação',
-    "journey.title": "Minha trajetória na saúde.",
+    "journey.title": "Dos hospitais de Curitiba a Londres.",
     "journey.filterAria": "Filtrar linha do tempo",
     "journey.f.all": "Tudo",
     "journey.f.clinical": "Clínica",
@@ -78,9 +77,9 @@
     "tag.earlyCareer": "Início de carreira",
 
     "exp.j0.date": "dez 2026 – atual",
-    "exp.j0.role": "Assistente de Enfermagem",
+    "exp.j0.role": "Healthcare Assistant (assistente de cuidados em saúde)",
     "exp.j0.org": "HCA Healthcare UK, Londres",
-    "exp.j0.text": "Apoio pacientes e equipes clínicas em Londres em um dos principais grupos privados de saúde do Reino Unido, com foco em um cuidado seguro e humanizado.",
+    "exp.j0.text": "Cuidado direto à beira do leito e apoio clínico junto a equipes multiprofissionais em Londres.",
 
     "exp.j1.date": "ago 2023 – jul 2025",
     "exp.j1.role": "Coordenadora de Serviços ao Estudante",
@@ -121,15 +120,13 @@
     "edu.e1.title": "Mestrado (MSc) em Controle de Doenças Infecciosas",
     "edu.e1.org": "London School of Hygiene &amp; Tropical Medicine (LSHTM), Londres",
     "edu.e1.text": "Foco em epidemiologia de doenças infecciosas, controle de surtos, métodos de vigilância e saúde pública aplicada.",
-    "edu.e2.title": "Curso de curta duração: Prevenção e Controle de Infecção em Saúde Global",
+    "edu.e2.title": "Prevenção e Controle de Infecção em Saúde Global",
     "edu.e3.title": "Pós-graduação em Enfermagem em Infectologia",
     "edu.e4.title": "Bacharelado em Enfermagem",
-    "edu.e5.title": "Curso profissionalizante em Atendimento Pré-Hospitalar (APH)",
-    "edu.e6.title": "Curso de Língua Inglesa",
-    "edu.e6.org": "EC English Language Centres, Londres",
+    "edu.e5.title": "Atendimento Pré-Hospitalar (APH)",
 
     "courses.kicker": '<span class="kicker-num">04</span> Cursos e Qualificações',
-    "courses.title": "Formação complementar.",
+    "courses.title": "Treinamento clínico complementar.",
 
     "logo.ec-english-language-centres": "Logotipo da EC English Language Centres",
     "logo.faculdades-pequeno-pr-ncipe": "Logotipo das Faculdades Pequeno Príncipe",
@@ -147,7 +144,7 @@
 
     "contact.kicker": '<span class="kicker-num">05</span> Contato',
     "contact.title": "Vamos conversar.",
-    "contact.text": "Será um prazer conversar com equipes clínicas, recrutadores e outros profissionais de saúde. Fique à vontade para me mandar um e-mail.",
+    "contact.text": "Atua em equipes clínicas, CCIH ou pesquisa em doenças infecciosas? Fale comigo diretamente.",
     "contact.mailto": "mailto:oi@emanuellewisniewski.com",
     "contact.email": "oi@emanuellewisniewski.com",
     "contact.referees": "Referências profissionais disponíveis sob solicitação.",
