@@ -31,11 +31,15 @@
     "hero.lead": "Sou a Emanuelle, enfermeira formada no Brasil (COREN-PR), unindo o cuidado à beira do leito na <strong>HCA Healthcare UK</strong> ao <strong>mestrado (MSc) em Controle de Doenças Infecciosas</strong> na LSHTM.",
     "hero.cta": 'Ver minha trajetória <span class="arrow" aria-hidden="true">→</span>',
     "hero.photoAlt": "Emanuelle Wisniewski de pijama cirúrgico azul-marinho, sorrindo",
+    "hero.coords": '25.43° S Curitiba <span aria-hidden="true">→</span> 51.51° N Londres',
 
     "about.kicker": '<span class="kicker-num">01</span> Sobre mim',
     "about.title": "Onde a pediatria encontra o controle de infecção.",
     "about.p1": "Comecei em ambiente hospitalar aos 15 anos, em Curitiba, na hotelaria e logística, antes de me formar em Enfermagem e cuidar de recém-nascidos a adolescentes no <strong>Hospital Pequeno Príncipe</strong>, o maior complexo pediátrico da América Latina.",
-    "about.p2": "Do pronto-socorro pediátrico à UTI, vi como a recuperação depende de sistemas invisíveis de proteção ao redor do leito. Isso me levou ao controle de infecção e a Londres, onde hoje uno o cuidado direto na <strong>HCA Healthcare UK</strong> ao mestrado na <strong>LSHTM</strong>, com dissertação sobre análise espaço-temporal de casos de hanseníase na Tanzânia.",
+    "about.p2": "Do pronto-socorro pediátrico à UTI, vi como a recuperação depende de sistemas invisíveis de proteção ao redor do leito. Isso me levou ao controle de infecção e a Londres, onde hoje uno o cuidado direto na <strong>HCA Healthcare UK</strong> ao mestrado em epidemiologia na <strong>LSHTM</strong>.",
+    "research.kicker": "Dissertação de Mestrado, LSHTM",
+    "research.title": "Análise espaço-temporal de casos de hanseníase na Tanzânia",
+    "research.desc": "Analisando padrões geográficos e temporais em dados de vigilância em saúde pública.",
 
     "glance.aria": "Resumo profissional",
     "glance.reg.label": "Registro profissional",
@@ -147,6 +151,7 @@
     "contact.text": "Atua em equipes clínicas, CCIH ou pesquisa em doenças infecciosas? Fale comigo diretamente.",
     "contact.mailto": "mailto:oi@emanuellewisniewski.com",
     "contact.email": "oi@emanuellewisniewski.com",
+    "contact.copy": "Copiar e-mail",
     "contact.referees": "Referências profissionais disponíveis sob solicitação.",
 
     "footer.location": "Londres, Reino Unido",

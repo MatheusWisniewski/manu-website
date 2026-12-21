@@ -5,7 +5,10 @@
   const nav = document.getElementById("nav");
   const links = [...document.querySelectorAll(".nav-links a")];
   const timelineWrap = document.querySelector(".timeline-wrap");
+  const timelineList = document.querySelector(".timeline");
+  const tlTrack = document.querySelector(".tl-track");
   const fill = document.querySelector(".tl-fill");
+  const tlItems = [...document.querySelectorAll(".tl-item")];
   let lastY = 0, ticking = false;
 
   const clearActiveNav = () => {
@@ -15,8 +18,22 @@
   const updateTimelineFill = () => {
     if (!timelineWrap || !fill) return;
     const r = timelineWrap.getBoundingClientRect();
-    const p = r.height > 0 ? (innerHeight * 0.62 - r.top) / r.height : 0;
-    fill.style.setProperty("--fill", Math.max(0, Math.min(1, p)));
+    const p = r.height > 0 ? Math.max(0, Math.min(1, (innerHeight * 0.62 - r.top) / r.height)) : 0;
+    fill.style.setProperty("--fill", p);
+
+    const trackRect = tlTrack ? tlTrack.getBoundingClientRect() : r;
+    const tipY = trackRect.top + trackRect.height * p;
+    tlItems.forEach((item) => {
+      if (item.hidden) {
+        item.classList.remove("is-passed");
+        return;
+      }
+      const dot = item.querySelector(".tl-dot");
+      if (!dot) return;
+      const dotRect = dot.getBoundingClientRect();
+      const dotCenterY = dotRect.top + dotRect.height * 0.5;
+      item.classList.toggle("is-passed", p > 0 && dotCenterY <= tipY + 2);
+    });
   };
 
   const onScroll = () => {
@@ -34,14 +51,36 @@
   addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
   onScroll();
 
-  /* ---------- Timeline filters (URL history pushState, roving tabindex, aria-live) ---------- */
+  /* ---------- Timeline filters (sliding pill, URL history pushState, roving tabindex, aria-live) ---------- */
+  const filterGroup = document.querySelector(".tl-filters");
+  const filterPill = document.querySelector(".tl-filter-pill");
   const filterBtns = [...document.querySelectorAll(".tl-filter")];
-  const tlItems = [...document.querySelectorAll(".tl-item")];
   const tlStatus = document.getElementById("tl-status");
   const validFilters = new Set(filterBtns.map((b) => b.dataset.filter));
   let currentFilter = null;
+  let filterAnimTimer = null;
 
-  const applyFilter = (target, { pushUrl = true, announce = false } = {}) => {
+  const positionFilterPill = (instant = false) => {
+    if (!filterGroup || !filterPill) return;
+    const active = filterBtns.find((b) => b.classList.contains("active"));
+    if (!active) {
+      filterPill.style.opacity = "0";
+      filterGroup.classList.remove("has-pill");
+      return;
+    }
+    if (instant) filterPill.classList.add("is-instant");
+    filterPill.style.width = `${active.offsetWidth}px`;
+    filterPill.style.height = `${active.offsetHeight}px`;
+    filterPill.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+    filterPill.style.opacity = "1";
+    filterGroup.classList.add("has-pill");
+    if (instant) {
+      void filterPill.offsetWidth;
+      filterPill.classList.remove("is-instant");
+    }
+  };
+
+  const applyFilter = (target, { pushUrl = true, announce = false, animate = false } = {}) => {
     if (!validFilters.has(target)) target = "all";
     const changed = target !== currentFilter;
     currentFilter = target;
@@ -70,6 +109,16 @@
       }
     });
 
+    if (animate && changed && timelineList) {
+      timelineList.classList.remove("tl-filtering");
+      void timelineList.offsetWidth;
+      timelineList.classList.add("tl-filtering");
+      clearTimeout(filterAnimTimer);
+      filterAnimTimer = setTimeout(() => timelineList.classList.remove("tl-filtering"), 240);
+    }
+
+    positionFilterPill(!animate);
+
     if (pushUrl && changed) {
       try {
         const url = new URL(location.href);
@@ -90,7 +139,7 @@
   };
 
   filterBtns.forEach((btn, idx) => {
-    btn.addEventListener("click", () => applyFilter(btn.dataset.filter, { pushUrl: true, announce: true }));
+    btn.addEventListener("click", () => applyFilter(btn.dataset.filter, { pushUrl: true, announce: true, animate: true }));
     btn.addEventListener("keydown", (e) => {
       let next = null;
       if (e.key === "ArrowRight") next = (idx + 1) % filterBtns.length;
@@ -100,7 +149,7 @@
       if (next === null) return;
       e.preventDefault();
       filterBtns[next].focus();
-      applyFilter(filterBtns[next].dataset.filter, { pushUrl: true, announce: true });
+      applyFilter(filterBtns[next].dataset.filter, { pushUrl: true, announce: true, animate: true });
     });
   });
 
@@ -109,8 +158,13 @@
     try { return (new URLSearchParams(location.search).get("filter") || "all").toLowerCase(); }
     catch (_) { return "all"; }
   };
-  applyFilter(readUrlFilter(), { pushUrl: false, announce: false });
-  addEventListener("popstate", () => applyFilter(readUrlFilter(), { pushUrl: false, announce: false }));
+  applyFilter(readUrlFilter(), { pushUrl: false, announce: false, animate: false });
+  addEventListener("popstate", () => applyFilter(readUrlFilter(), { pushUrl: false, announce: false, animate: false }));
+  addEventListener("resize", () => positionFilterPill(true), { passive: true });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => positionFilterPill(true));
+  }
+  window.addEventListener("langchange", () => requestAnimationFrame(() => positionFilterPill(true)));
 
   /* ---------- Active nav link (suppressed while viewing Hero) ---------- */
   const secObs = new IntersectionObserver((entries) => {
@@ -174,4 +228,64 @@
   const onDesktop = () => { if (mqDesktop.matches && menu.classList.contains("open")) toggle(false); };
   if (mqDesktop.addEventListener) mqDesktop.addEventListener("change", onDesktop);
   else if (mqDesktop.addListener) mqDesktop.addListener(onDesktop);
+
+  /* ---------- 1-click Copy email button ---------- */
+  const copyBtn = document.getElementById("copyEmailBtn");
+  const copyLabel = copyBtn ? copyBtn.querySelector(".copy-label") : null;
+  const copyStatus = document.getElementById("copyStatus");
+  if (copyBtn && copyLabel) {
+    let copyTimer = null;
+    const isPt = () => window.i18n && window.i18n.lang === "pt";
+    const idleText = () => (isPt() ? "Copiar e-mail" : "Copy email");
+    const copiedText = () => (isPt() ? "Copiado" : "Copied");
+
+    const resetCopy = () => {
+      clearTimeout(copyTimer);
+      copyBtn.classList.remove("is-copied");
+      copyLabel.textContent = idleText();
+      if (copyStatus) copyStatus.textContent = "";
+    };
+
+    const writeClipboard = async (text) => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    };
+
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.dataset.copy || "";
+      if (!email) return;
+      await writeClipboard(email);
+      clearTimeout(copyTimer);
+      copyBtn.classList.add("is-copied");
+      copyLabel.textContent = copiedText();
+      if (copyStatus) {
+        copyStatus.textContent = isPt()
+          ? `E-mail ${email} copiado para a área de transferência.`
+          : `Email ${email} copied to clipboard.`;
+      }
+      copyTimer = setTimeout(resetCopy, 2200);
+    });
+
+    window.addEventListener("langchange", () => {
+      copyLabel.textContent = copyBtn.classList.contains("is-copied") ? copiedText() : idleText();
+    });
+  }
 })();
