@@ -28,7 +28,7 @@
 
     "hero.pill": "Healthcare Assistant na HCA Healthcare UK, Londres",
     "hero.title": 'Da pediatria <br /><span class="accent-phrase">à vigilância de infecções.</span>',
-    "hero.lead": "Sou a Emanuelle, enfermeira formada no Brasil (COREN-PR), unindo o cuidado à beira do leito na <strong>HCA Healthcare UK</strong> ao <strong>mestrado (MSc) em Controle de Doenças Infecciosas</strong> na LSHTM.",
+    "hero.lead": "Sou a Emanuelle, enfermeira formada no Brasil (COREN-PR), unindo o rastreamento em saúde na <strong>HCA Healthcare UK</strong> ao <strong>mestrado (MSc) em Controle de Doenças Infecciosas</strong> na LSHTM.",
     "hero.cta": 'Ver minha trajetória <span class="arrow" aria-hidden="true">→</span>',
     "hero.photoAlt": "Emanuelle Wisniewski de pijama cirúrgico azul-marinho, sorrindo",
     "hero.coords": '25.43° S Curitiba <span aria-hidden="true">→</span> 51.51° N Londres',
@@ -83,7 +83,7 @@
     "exp.j0.date": "dez 2026 – atual",
     "exp.j0.role": "Healthcare Assistant (assistente de cuidados em saúde)",
     "exp.j0.org": "HCA Healthcare UK, Londres",
-    "exp.j0.text": "Cuidado direto à beira do leito e apoio clínico junto a equipes multiprofissionais em Londres.",
+    "exp.j0.text": "Rastreamento em saúde e apoio clínico junto a equipes multiprofissionais em Londres.",
 
     "exp.j1.date": "ago 2023 – jul 2025",
     "exp.j1.role": "Coordenadora de Serviços ao Estudante",
